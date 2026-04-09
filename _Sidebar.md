@@ -10,6 +10,7 @@
 - [[Providers]]
 - [[Configuration]]
 - [[Architecture]]
+- [[Accuracy Benchmark]]
 - [[FAQ]]
 
 ---

@@ -18,6 +18,7 @@ Available in **two languages with full mapping parity**:
 - [[Providers]] — File, DB, schema file, in-memory providers
 - [[Configuration]] — infermap.yaml, schema files, saved mappings
 - [[Architecture]] — How the pipeline works internally
+- [[Accuracy Benchmark]] — Cross-language F1/MRR/ECE benchmark gating every release **(new in v0.2)**
 - [[FAQ]] — Common questions
 
 ## Links
