@@ -7,6 +7,8 @@
 - [[Python vs TypeScript]]
 - [[CLI Reference]]
 - [[Scorers]]
+- [[Domain Dictionaries]]
+- [[Calibration]]
 - [[Providers]]
 - [[Configuration]]
 - [[Architecture]]

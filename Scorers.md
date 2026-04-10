@@ -5,10 +5,11 @@
 | Scorer | Weight | Signal |
 |--------|--------|--------|
 | **ExactScorer** | 1.0 | Case-insensitive exact column name match |
-| **AliasScorer** | 0.95 | Built-in synonym registry + schema file aliases |
+| **AliasScorer** | 0.95 | Built-in synonym registry + schema file aliases + [[Domain Dictionaries]] |
+| **InitialismScorer** | 0.75 | Abbreviation matching (assay_id ↔ ASSI, confidence_score ↔ CONSC) **(new in v0.3)** |
 | **PatternTypeScorer** | 0.7 | Regex-based semantic type detection |
 | **ProfileScorer** | 0.5 | Statistical profile comparison |
-| **FuzzyNameScorer** | 0.4 | Jaro-Winkler fuzzy name similarity |
+| **FuzzyNameScorer** | 0.4 | Jaro-Winkler fuzzy name similarity (with common-prefix canonicalization) |
 
 ## Score Combination
 
@@ -21,7 +22,7 @@ score = sum(scorer.weight * result.score) / sum(scorer.weight)
 - Scorers returning `None` are excluded (abstain)
 - Scorers returning `0.0` are included (real "no match" signal)
 - Pairs with fewer than 2 non-None scorers get score 0.0
-- Pairs below `min_confidence` (default 0.3) are dropped
+- Pairs below `min_confidence` (default 0.2 since v0.3) are dropped
 
 The Hungarian algorithm then finds the globally optimal 1:1 assignment.
 
